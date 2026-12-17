@@ -4,6 +4,8 @@
 | File | What it does |
 |---|---|
 | `index.html`, `logo.png` | The website (login, 2-day trial, signals, TradingView widgets) |
+| `admin.html` | Admin panel: every registered client, live from the Google Sheet |
+| `google-apps-script.gs` | Google Sheet backend that saves registrations |
 | `mbw_algo.py` | The signal engine: makes `signals.json` |
 | `requirements.txt` | Python libraries the engine needs |
 | `.github/workflows/signals.yml` | Runs the engine automatically on GitHub |
@@ -41,3 +43,17 @@ Any server or VPS works too: `pip install -r requirements.txt`, then run `python
 ## Important
 No model can predict the market with certainty. The engine reports its own tested hit rate on the site so members can
 see how reliable it has been. Selling investment signals in Malaysia may require a Securities Commission licence.
+
+## Client database: Google Sheet + admin panel (one-time, ~5 minutes)
+1. Open https://sheets.new and name the sheet **My Bursa Watch Clients**.
+2. **Extensions → Apps Script**. Delete everything in `Code.gs`, paste all of `google-apps-script.gs`.
+3. On the line `const ADMIN_KEY = '...'` put your own long secret (e.g. `MBW-Raza-8843-kl`). **Save** (disk icon).
+4. **Deploy → New deployment** → gear icon → **Web app** → Execute as **Me** → Who has access **Anyone** → **Deploy**.
+   Google asks for permission: choose your account → *Advanced* → *Go to project (unsafe)* → *Allow* (it is your own script).
+5. Copy the **Web app URL** (ends with `/exec`).
+6. Paste it into `const SHEET_API = "";` in **both** `index.html` and `admin.html` (between the quotes) and upload them.
+   (Or send the URL to Claude and it will do this for you.)
+
+Now every login is saved to the **Clients** tab, the trial is tracked by email on the server (clearing the browser
+can't reset it), and `admin.html` on your site shows all clients — unlock it with your ADMIN_KEY.
+If you later change the script, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.

@@ -8,6 +8,9 @@ on:
     - cron: "15 9 * * 1-5"        # 17:15 MYT  after the close: prediction for the next session
     - cron: "0 12 * * 0"          # Sunday 20:00 MYT: Monday prediction
   workflow_dispatch: {}           # "Run workflow" button for a manual update
+  push:                           # also run when the engine or schedule is changed
+    branches: [main]
+    paths: ["mbw_algo.py", ".github/workflows/signals.yml"]
 permissions:
   contents: write
 concurrency: { group: mbw-signals, cancel-in-progress: true }
@@ -24,6 +27,7 @@ jobs:
         run: |
           git config user.name "mbw-bot"
           git config user.email "mbw-bot@users.noreply.github.com"
+          git pull --rebase --autostash origin main || true
           git add signals.json
           git commit -m "signals $(date -u +%Y-%m-%dT%H:%MZ)" || echo "no change"
           git push

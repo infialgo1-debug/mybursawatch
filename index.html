@@ -282,6 +282,7 @@ footer img{width:64px;border-radius:12px;background:#fff;padding:3px}
 {
 /* ======== EDIT THESE ======== */
 const CONTACT = "To subscribe, contact My Bursa Watch: WhatsApp +60 __________";
+const SHEET_API = "";   // paste your Google Apps Script Web app URL (…/exec) here — saves every registration to your Google Sheet
 const TRIAL_MS = 48 * 3600 * 1000;
 const DEFAULT_PICKS = {
   shariah:[{code:"TENAGA",name:"Tenaga Nasional"},{code:"PCHEM",name:"Petronas Chemicals"},{code:"IHH",name:"IHH Healthcare"}],
@@ -457,7 +458,8 @@ function algoFresh(a){
 async function loadAlgo(){
   if(Date.now()-algoAt<5*60000)return;algoAt=Date.now();
   try{const r=await fetch("signals.json",{cache:"no-store"});if(!r.ok)return;const a=await r.json();
-    if(algoFresh(a)&&(!data||data.source!=="algo"||a.generatedAt>data.generatedAt||!algoFresh(data))){data=a;LS.set("mbw_signals",a);renderMarket();renderPicks();tickerTape()}}catch(e){}
+    const usable=a&&a.source==="algo"&&!a.demo&&Date.now()-a.generatedAt<4*86400000;
+    if(usable&&(!data||a.generatedAt>(data.generatedAt||0)||(data.source!=="algo"&&(algoFresh(a)||!sample)))){data=a;LS.set("mbw_signals",a);renderMarket();renderPicks();tickerTape()}}catch(e){}
 }
 function needsRefresh(){
   const S=session();
@@ -492,6 +494,7 @@ async function tick(){
   if(!profile||busy)return;
   if(!applyAccess())return;
   await loadAlgo();
+  if(data?.source==="algo"&&!sample){$("genStatus").textContent="Signal engine · last update "+new Date(data.generatedAt).toLocaleString("en-GB",{timeZone:"Asia/Kuala_Lumpur",hour:"2-digit",minute:"2-digit",day:"numeric",month:"short"})+" MYT · "+(S.intraday?"updates every 30 min in market hours":"next update before the next session");return}
   if(algoFresh(data)){$("genStatus").textContent="Live signal · updated "+new Date(data.generatedAt).toLocaleString("en-GB",{timeZone:"Asia/Kuala_Lumpur",hour:"2-digit",minute:"2-digit",day:"numeric",month:"short"})+" MYT · "+(S.intraday?"auto-updates every 30 min":"next update at the next session");return}
   if(needsRefresh()&&Date.now()-failedAt>10*60000)generate();
   else if(data&&!busy){const mins=S.intraday?Math.max(0,Math.ceil((REFRESH_OPEN_MIN*60000-(Date.now()-data.generatedAt))/60000)):null;
@@ -530,7 +533,16 @@ $("loginForm").addEventListener("submit",async e=>{
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("loginErr").textContent="Please enter a valid email.";return}
   $("loginErr").textContent="";
   const trials=LS.get("mbw_trials")||{};
-  const start=Math.min(profile?.trialStart||Infinity,trials[email]||Infinity,Date.now());   // trial never resets on re-login
+  let server=null;const sb=e.submitter||document.querySelector("#loginForm button");
+  if(/^https:\/\/script\.google(usercontent)?\.com\//.test(SHEET_API)){
+    sb.disabled=true;sb.textContent="Signing you in…";
+    try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);
+      const r=await fetch(SHEET_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},signal:ac.signal,
+        body:JSON.stringify({action:"register",name,email,phone,device:/Mobi/i.test(navigator.userAgent)?"Mobile":"Desktop"})});
+      clearTimeout(to);const j=await r.json();if(j?.ok&&typeof j.trialStart==="number")server=j.trialStart;}catch(err){}
+    sb.disabled=false;sb.textContent="Log in & open signals";
+  }
+  const start=Math.min(profile?.trialStart||Infinity,trials[email]||Infinity,server||Infinity,Date.now());   // trial never resets: browser + Google Sheet
   profile={name,email,phone,trialStart:start,loggedIn:true};
   await saveProfile();showDash();
 });
