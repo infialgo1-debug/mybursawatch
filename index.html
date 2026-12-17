@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Bursa Watch</title>
+<meta name="claude:search" content="My Bursa Watch is a premium KLSE / Bursa Malaysia market signals website. Members log in to get an AI-generated daily market signal for the FBM KLCI with an analysis report, a live chart, and the top three Shariah, non-Shariah and penny stock setups, plus TradingView widgets for live charts, technical ratings, a ticker tape and news. New members get a two-day free trial. Dark navy design with the brand's red and blue.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fb,#060a1c);--bg2:light-dark(#ffffff,#0c1330);--line:light-dark(#dfe4f0,#1c2650);--ink:light-dark(#0b1230,#eef1fb);--mute:light-dark(#56607e,#9aa4c6);--blue:#0a3bff;--blue2:light-dark(#0a3bff,#4d74ff);--red:#ff0a0a;--green:light-dark(#0b8a4c,#2fd27f);--amber:light-dark(#a86800,#ffb84d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
+a{color:var(--blue2)}button,input{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.red{background:var(--red)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffb84d;outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 20px Outfit}
+.brand img{width:44px;height:44px;border-radius:10px;background:#fff;padding:2px}
+.brand b{color:var(--blue2)}
+nav .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600;background:var(--bg2);border:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 25%,transparent)}
+#who{font-size:14px;color:var(--mute)}
+@media(max-width:640px){#who,.navlinks{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.png" alt="My Bursa Watch logo"><span>My<b>BURSA</b>Watch</span></a>
+  <span class="sp"></span>
+  <span class="pill"><span class="dot"></span><span id="mktState">KLSE</span></span>
+  <span id="who"></span>
+  <span id="trialPill" class="pill hide"></span>
+  <button id="logoutBtn" class="btn ghost hide" style="min-height:40px;padding:0 14px">Log out</button>
+</div></nav>
+<style>
+#tape{min-height:46px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.tvw{width:100%;height:100%}
+.tvfb{display:grid;place-items:center;text-align:center;height:100%;padding:16px;color:var(--mute);font-size:14px}
+</style>
+<div id="tape" class="hide"></div>
+
+<!-- ===== LANDING / LOGIN ===== -->
+<style>
+#landing{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 10%,color-mix(in srgb,var(--blue) 35%,transparent),transparent 70%),radial-gradient(700px 420px at 0% 100%,color-mix(in srgb,var(--red) 22%,transparent),transparent 70%)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding:64px 0 72px}
+.hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:800}
+.hero h1 span{color:var(--blue2)}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:56ch;margin:18px 0 26px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.feat{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.feat i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;background:var(--blue)}
+.feat:nth-child(even) i{background:var(--red)}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:20px}
+.login{padding:30px;box-shadow:0 30px 80px -30px rgba(10,59,255,.45)}
+.login img{display:block;width:112px;height:112px;margin:0 auto 10px;border-radius:22px;background:#fff;padding:6px}
+.login h2{text-align:center;font-size:26px}
+.login p.s{text-align:center;color:var(--mute);margin:6px 0 20px;font-size:15px}
+.fld{display:block;margin-bottom:14px}
+.fld span{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--mute)}
+.fld input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
+.login .btn{width:100%;margin-top:6px}
+.fine{font-size:13px;color:var(--mute);text-align:center;margin-top:14px}
+#loginErr{color:var(--red);font-size:14px;min-height:20px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding:40px 0}}
+@media(max-width:520px){.feats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="landing">
+  <div class="wrap hero">
+    <div>
+      <span class="pill" style="margin-bottom:18px"><span class="dot"></span>Bursa Malaysia · FBM KLCI</span>
+      <h1>Know tomorrow's market <span>today</span>.<br>AI signals for KLSE.</h1>
+      <p class="lead">My Bursa Watch reads the latest Bursa Malaysia news, prices and technicals every day and turns them into a clear market signal, a full analysis report and the top setups — Shariah, non-Shariah and penny.</p>
+      <div class="feats">
+        <div class="feat"><i>1</i><div><b>Daily market signal</b><br><span style="color:var(--mute)">Bullish / bearish with confidence score</span></div></div>
+        <div class="feat"><i>2</i><div><b>AI analysis report</b><br><span style="color:var(--mute)">Drivers, support, resistance, outlook</span></div></div>
+        <div class="feat"><i>3</i><div><b>Live KLCI chart</b><br><span style="color:var(--mute)">Powered by TradingView</span></div></div>
+        <div class="feat"><i>4</i><div><b>Top 3 × 3 stocks</b><br><span style="color:var(--mute)">Shariah · Non-Shariah · Penny</span></div></div>
+      </div>
+    </div>
+    <form id="loginForm" class="card login" novalidate>
+      <img src="logo.png" alt="My Bursa Watch">
+      <h2>Member login</h2>
+      <p class="s">New member? Log in to start your <b>2-day free trial</b>.</p>
+      <label class="fld"><span>Full name</span><input id="fName" autocomplete="name" required></label>
+      <label class="fld"><span>Email</span><input id="fEmail" type="email" autocomplete="email" required></label>
+      <label class="fld"><span>Phone / WhatsApp</span><input id="fPhone" type="tel" autocomplete="tel" placeholder="+60 12-345 6789"></label>
+      <div id="loginErr"></div>
+      <button class="btn" type="submit">Log in &amp; open signals</button>
+      <div class="fine">Free trial: 48 hours of full access per new member.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ===== DASHBOARD ===== -->
+<main id="dash" class="hide">
+
+<style>
+.signalBand{padding:34px 0 10px}
+.topGrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:20px}
+.sig{padding:26px;position:relative;overflow:hidden}
+.sig .lbl{font-size:13px;font-weight:600;color:var(--mute)}
+#sigWord{font:800 clamp(44px,6vw,64px)/1 Outfit;margin:10px 0 6px;letter-spacing:-.01em}
+.bull{color:var(--green)}.bear{color:var(--red)}.neu{color:var(--amber)}
+#klciLine{font:700 22px Outfit}#klciChg{font-weight:600}
+.meter{margin:22px 0 8px;height:12px;border-radius:99px;background:linear-gradient(90deg,var(--red),#ffb84d 50%,var(--green));position:relative}
+.meter b{position:absolute;top:-6px;width:4px;height:24px;border-radius:3px;background:var(--ink);transform:translateX(-50%);transition:left .8s}
+.meterL{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.conf{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.conf div{flex:1 1 90px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.conf small{display:block;font-size:12px;color:var(--mute)}.conf strong{font:700 20px Outfit}
+#genBtn{margin-top:20px;width:100%}
+#genStatus{font-size:13px;color:var(--mute);margin-top:10px;min-height:20px}
+.chartCard{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:460px}
+.chartHead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chartHead h3{font-size:18px;flex:1}
+#mainChart{flex:1;min-height:400px;position:relative}
+#mainChart iframe,#mainChart .tradingview-widget-container{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(500px 260px at 50% 0%,color-mix(in srgb,var(--blue) 20%,transparent),transparent)}
+.fallback p{color:var(--mute);max-width:44ch;margin:8px auto 16px}
+@media(max-width:900px){.topGrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="signalBand"><div class="wrap">
+  <div class="topGrid">
+    <div class="card sig">
+      <div class="lbl">AI prediction for <b id="forDate" style="color:var(--ink)">—</b> · <span id="phase">—</span></div>
+      <div class="lbl" style="margin-top:4px">Data as of <span id="asOf">—</span></div>
+      <div id="sigWord" class="neu">—</div>
+      <div><span id="klciLine">FBM KLCI —</span> <span id="klciChg"></span></div>
+      <div class="meter"><b id="needle" style="left:50%"></b></div>
+      <div class="meterL"><span>Strong bearish</span><span>Neutral</span><span>Strong bullish</span></div>
+      <div class="conf">
+        <div><small>Confidence</small><strong id="cConf">—</strong></div>
+        <div><small>Support</small><strong id="cSup">—</strong></div>
+        <div><small>Resistance</small><strong id="cRes">—</strong></div>
+      </div>
+      <div class="conf">
+        <div><small>Chance of up close</small><strong id="cProb">—</strong></div>
+        <div><small>Expected range</small><strong id="cRange">—</strong></div>
+        <div><small>Predicted close</small><strong id="cClose">—</strong></div>
+      </div>
+      <button id="genBtn" class="btn">Refresh AI prediction now</button>
+      <div id="genStatus"></div>
+      <div id="engine" style="font-size:13px;margin-top:6px;font-weight:600"></div>
+    </div>
+    <div class="card chartCard">
+      <div class="chartHead"><h3>FBM KLCI · live chart</h3>
+        <a class="btn ghost" style="min-height:38px;padding:0 14px;font-size:14px" target="_blank" rel="noopener" href="https://in.tradingview.com/chart/?symbol=INDEX%3AKLSE">Open on TradingView ↗</a></div>
+      <div id="mainChart"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.report{padding:30px 0}
+.repGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.rep{padding:26px}
+.rep h2{font-size:28px;margin-bottom:12px}
+.rep h3{font-size:18px;margin:22px 0 8px}
+#rSummary{font-size:17px}
+.rep ul{margin:0;padding-left:20px}.rep li{margin:6px 0}
+.lvl{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+.lvl span:first-child{color:var(--mute);font-weight:500}
+.tagRow{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue2);font-size:14px;font-weight:600}
+.risk{margin-top:18px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--red) 10%,transparent);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);font-size:15px}
+.srcs{font-size:13px;color:var(--mute);margin-top:18px}.srcs a{display:block;overflow-wrap:anywhere}
+@media(max-width:900px){.repGrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="report gated"><div class="wrap repGrid">
+  <article class="card rep">
+    <h2>AI analysis report</h2>
+    <p id="rSummary" style="color:var(--mute)">Generate today's signals to see the full report.</p>
+    <h3>Key market drivers</h3><ul id="rDrivers"></ul>
+    <h3>Outlook</h3><p id="rOutlook"></p>
+    <div class="risk"><b>Risk watch: </b><span id="rRisk">—</span></div>
+    <div class="srcs" id="rSrc"></div>
+  </article>
+  <aside class="card rep">
+    <h2 style="font-size:22px">Key levels · KLCI</h2>
+    <div id="rLevels"></div>
+    <h3>Sectors to watch</h3><div class="tagRow" id="rSectors"></div>
+    <h3>TradingView technical rating · KLCI</h3>
+    <div id="klciTA" style="height:430px"></div>
+  </aside>
+</div></section>
+
+<style>
+.picks{padding:20px 0 40px}
+.picks h2{font-size:clamp(28px,4vw,40px)}
+.picks .sub{color:var(--mute);margin:8px 0 22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs button.sh[aria-selected=true]{background:#0b8a4c;border-color:#0b8a4c}
+.tabs button.pn[aria-selected=true]{background:var(--red);border-color:var(--red)}
+.stockGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.stk{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.stkTop{padding:18px 18px 10px;display:flex;justify-content:space-between;gap:10px}
+.stkTop h3{font-size:22px}.stkTop small{display:block;color:var(--mute);font-size:13px}
+.badge{align-self:flex-start;padding:5px 12px;border-radius:99px;font-weight:700;font-size:13px;color:#fff;background:var(--amber)}
+.badge.BUY{background:#0b8a4c}.badge.SELL{background:var(--red)}
+.mini{height:170px;position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.mini iframe{width:100%;height:100%;border:0;display:block}
+.ladder{padding:16px 18px}
+.bar{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--line) 40%,var(--green));position:relative;margin:24px 0 8px}
+.bar b{position:absolute;top:-18px;transform:translateX(-50%);font-size:12px;white-space:nowrap}
+.bar b::after{content:"";display:block;width:3px;height:14px;margin:2px auto 0;background:var(--ink);border-radius:2px}
+.lv3{display:flex;justify-content:space-between;font-size:13px}
+.lv3 div{text-align:center}.lv3 small{display:block;color:var(--mute)}
+.why{padding:0 18px 16px;font-size:14px;color:var(--mute);flex:1}
+.stk a.tv{display:block;padding:12px 18px;border-top:1px solid var(--line);font-size:14px;font-weight:600;text-decoration:none}
+.mfb{display:grid;place-items:center;height:100%;font:700 30px Outfit;color:var(--blue2)}
+.mfb small{display:block;font:500 13px Inter;color:var(--mute);text-align:center}
+@media(max-width:980px){.stockGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.stockGrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="picks gated"><div class="wrap">
+  <h2>Top 3 stocks today</h2>
+  <p class="sub">Top setups from the signal engine, with entry, target and stop-loss — each with a live chart.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" class="sh" data-k="shariah" aria-selected="true">Shariah-compliant</button>
+    <button role="tab" data-k="nonShariah" aria-selected="false">Non-Shariah</button>
+    <button role="tab" class="pn" data-k="penny" aria-selected="false">Penny stocks</button>
+  </div>
+  <div class="stockGrid" id="stockGrid"></div>
+</div></section>
+
+<style>
+.news{padding:0 0 44px}
+.news h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:16px}
+#newsBox{height:520px;overflow:hidden}
+.ta{border-top:1px solid var(--line)}
+.ta summary{padding:12px 18px;cursor:pointer;font-weight:600;font-size:14px;min-height:44px}
+.ta .box{height:420px}
+</style>
+<section class="news gated"><div class="wrap">
+  <h2>Latest Bursa news · TradingView</h2>
+  <div class="card" id="newsBox"></div>
+</div></section>
+
+<style>
+#lock{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(10px)}
+#lock .card{max-width:460px;padding:32px;text-align:center}
+#lock img{width:90px;border-radius:18px;background:#fff;padding:5px}
+#lock h2{font-size:28px;margin:14px 0 8px}#lock p{color:var(--mute)}
+</style>
+<div id="lock" class="hide"><div class="card">
+  <img src="logo.png" alt="">
+  <h2>Your 2-day free trial has ended</h2>
+  <p>Thank you for trying My Bursa Watch. Subscribe to keep getting daily AI signals, the analysis report and the top stock picks.</p>
+  <p id="contactLine" style="font-weight:600;color:var(--ink)"></p>
+  <button id="lockOut" class="btn ghost" style="margin-top:8px">Log out</button>
+</div></div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color:var(--mute)}
+footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+footer img{width:64px;border-radius:12px;background:#fff;padding:3px}
+@media(max-width:600px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer><div class="wrap">
+  <img src="logo.png" alt="My Bursa Watch">
+  <div><b style="color:var(--ink)">My Bursa Watch</b> · KLSE / Bursa Malaysia market signals.<br>
+  Disclaimer: Signals and reports are generated by AI from public news and price data for education and information only. They are not investment advice or a recommendation to buy or sell any security. Markets carry risk and past performance does not guarantee future results — do your own research or consult a licensed adviser. Shariah status follows the Securities Commission Malaysia list and can change at each review. Charts by TradingView.<br>© <span id="yr"></span> My Bursa Watch.</div>
+</div></footer>
+
+<script>
+{
+/* ======== EDIT THESE ======== */
+const CONTACT = "To subscribe, contact My Bursa Watch: WhatsApp +60 __________";
+const TRIAL_MS = 48 * 3600 * 1000;
+const DEFAULT_PICKS = {
+  shariah:[{code:"TENAGA",name:"Tenaga Nasional"},{code:"PCHEM",name:"Petronas Chemicals"},{code:"IHH",name:"IHH Healthcare"}],
+  nonShariah:[{code:"MAYBANK",name:"Malayan Banking"},{code:"PBBANK",name:"Public Bank"},{code:"GENTING",name:"Genting Bhd"}],
+  penny:[{code:"VELESTO",name:"Velesto Energy"},{code:"DNEX",name:"Dagang NeXchange"},{code:"NEXGRAM",name:"Nexgram Holdings"}]
+};
+/* ============================ */
+
+const $ = id => document.getElementById(id);
+const LS = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const EMBED_OK = !/claude|anthropic/i.test(location.hostname);
+const tvLink = s => "https://in.tradingview.com/chart/?symbol=" + encodeURIComponent(s);
+const fmt = (n,d=2) => (typeof n==="number"&&isFinite(n)) ? n.toLocaleString("en-MY",{minimumFractionDigits:d,maximumFractionDigits:d}) : "—";
+const el = (tag,cls,txt) => {const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const todayMY = () => new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kuala_Lumpur"});
+$("yr").textContent = new Date().getFullYear();
+$("contactLine").textContent = CONTACT;
+
+let db=null,user=null,uid=null,owner=false,profile=null,data=null,tab="shariah",sample=null;
+
+/* ---------- automatic date & session engine (Bursa: Mon–Fri 9:00–12:30, 14:30–17:00 MYT) ---------- */
+const REFRESH_OPEN_MIN = 60;   // auto-refresh every 60 min while the market is open
+function session(now=new Date()){
+  const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kuala_Lumpur",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(now);
+  const g=t=>p.find(x=>x.type===t)?.value,m=(+g("hour"))*60+(+g("minute")),wd=g("weekday"),wk=!["Sat","Sun"].includes(wd);
+  const ymd=g("year")+"-"+g("month")+"-"+g("day");
+  const phase=!wk?"Weekend · market closed":m<540?"Pre-open":m<750?"Market open · morning session":m<870?"Lunch break":m<1020?"Market open · afternoon session":"Market closed";
+  const open=wk&&((m>=540&&m<750)||(m>=870&&m<1020));
+  // target session: today if weekday before 17:00, else next weekday (AI checks public holidays)
+  let d=new Date(ymd+"T12:00:00Z");if(!wk||m>=1020){do{d.setUTCDate(d.getUTCDate()+1)}while([0,6].includes(d.getUTCDay()))}
+  const forDate=d.toISOString().slice(0,10);
+  const nice=new Date(forDate+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+  const clock=now.toLocaleString("en-GB",{timeZone:"Asia/Kuala_Lumpur",weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  return {ymd,phase,open,intraday:wk&&m>=540&&m<1020,forDate,nice,clock,live:open||(wk&&m>=750&&m<870)};
+}
+function mktPill(){const S=session();$("mktState").textContent="KLSE · "+S.phase+" · "+S.clock.split(", ").pop()+" MYT"}
+mktPill();
+
+/* ---------- TradingView free widgets (official embed scripts) ---------- */
+const tvTheme=()=>{const t=document.documentElement.dataset.theme;return t==="light"?"light":t==="dark"?"dark":(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")};
+function tvWidget(box,name,cfg,fbText,fbUrl){
+  box.textContent="";
+  if(!EMBED_OK){const d=el("div","tvfb");const i=el("div");i.append(el("div",null,fbText||"Live TradingView widget loads on your own domain."));
+    if(fbUrl){const a=el("a",null,"Open on TradingView ↗");a.href=fbUrl;a.target="_blank";a.rel="noopener";i.append(a)}d.append(i);box.append(d);return}
+  const c=el("div","tradingview-widget-container tvw"),w=el("div","tradingview-widget-container__widget tvw");c.append(w);
+  const s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-"+name+".js";s.async=true;
+  s.text=JSON.stringify({locale:"en",colorTheme:tvTheme(),isTransparent:true,...cfg});c.append(s);box.append(c);
+}
+const tvSym=s=>"https://www.tradingview.com/symbols/"+s.replace(":","-")+"/";
+function tickerTape(){
+  if(!EMBED_OK)return;$("tape").classList.remove("hide");
+  const all=Object.values(data?.picks||{}).flat().filter(p=>p&&p.code).slice(0,9);
+  const syms=[{proName:"INDEX:KLSE",title:"FBM KLCI"},...(all.length?all:Object.values(DEFAULT_PICKS).flat()).map(p=>({proName:"MYX:"+String(p.code).toUpperCase(),title:String(p.code).toUpperCase()}))];
+  tvWidget($("tape"),"ticker-tape",{symbols:syms,showSymbolLogo:true,displayMode:"adaptive"});
+}
+function extraWidgets(){
+  tvWidget($("klciTA"),"technical-analysis",{symbol:"INDEX:KLSE",interval:"1D",width:"100%",height:"100%",showIntervalTabs:true,displayMode:"single"},"TradingView's live buy/sell rating for the KLCI loads on your own domain.",tvSym("INDEX:KLSE")+"technicals/");
+  tvWidget($("newsBox"),"timeline",{feedMode:"symbol",symbol:"INDEX:KLSE",displayMode:"regular",width:"100%",height:"100%"},"Live TradingView news feed loads on your own domain.",tvSym("INDEX:KLSE")+"news/");
+  tickerTape();
+}
+
+/* ---------- charts ---------- */
+function mainChart(){
+  const box=$("mainChart");box.textContent="";
+  if(EMBED_OK){
+    tvWidget(box,"advanced-chart",{autosize:true,symbol:"INDEX:KLSE",interval:"D",timezone:"Asia/Kuala_Lumpur",theme:tvTheme(),style:"1",allow_symbol_change:true,hide_side_toolbar:false,studies:["STD;RSI","STD;MACD"],support_host:"https://www.tradingview.com"});
+  } else {
+    const d=el("div","fallback");const inner=el("div");
+    inner.append(el("h3",null,"FBM KLCI"),el("p",null,"The live TradingView chart loads when this site runs on your own domain. In this preview, open it on TradingView."));
+    const a=el("a","btn","Open live KLCI chart ↗");a.href="https://in.tradingview.com/chart/?symbol=INDEX%3AKLSE";a.target="_blank";a.rel="noopener";
+    inner.append(a);d.append(inner);box.append(d);
+  }
+}
+function miniChart(sym,code){
+  const box=el("div","mini");
+  if(EMBED_OK){
+    tvWidget(box,"mini-symbol-overview",{symbol:sym,width:"100%",height:"100%",dateRange:"3M",autosize:true,chartOnly:false});
+  } else {
+    const d=el("div","mfb");d.append(document.createTextNode(code));d.append(el("small",null,"Live chart on your domain · tap link below"));box.append(d);
+  }
+  return box;
+}
+
+/* ---------- render ---------- */
+function renderMarket(){
+  const m=data?.market;if(!m)return;
+  const s=String(m.signal||"NEUTRAL").toUpperCase();
+  $("sigWord").textContent=s;$("sigWord").className=s.includes("BULL")?"bull":s.includes("BEAR")?"bear":"neu";
+  $("asOf").textContent=m.asOf||data.date||"";
+  if(m.sessionDate)$("forDate").textContent=new Date(m.sessionDate+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+  $("cProb").textContent=typeof m.probabilityUp==="number"?Math.round(m.probabilityUp)+"%":"—";
+  $("cRange").textContent=m.predictedRange?fmt(m.predictedRange.low,0)+" – "+fmt(m.predictedRange.high,0):"—";
+  $("cClose").textContent=fmt(m.predictedClose);
+  const mo=m.model;
+  $("engine").textContent=data.source==="algo"
+    ? "Engine: "+(m.engine||"MBW Signal Engine")+(mo?.walkForwardAccuracy!=null?" · tested hit rate "+mo.walkForwardAccuracy+"% (baseline "+mo.baseline+"%)":"")
+    : "Engine: Claude AI with live web research";
+  $("klciLine").textContent="FBM KLCI "+fmt(m.klci?.level);
+  const c=m.klci?.changePct;$("klciChg").textContent=typeof c==="number"?((c>=0?"▲ ":"▼ ")+fmt(m.klci?.change)+" ("+fmt(c)+"%)"):"";
+  $("klciChg").className=typeof c==="number"?(c>=0?"bull":"bear"):"";
+  const sc=Math.max(-100,Math.min(100,+m.score||0));$("needle").style.left=(50+sc/2)+"%";
+  $("cConf").textContent=(m.confidence!=null?m.confidence+"%":"—");
+  $("cSup").textContent=fmt(m.support?.[0]);$("cRes").textContent=fmt(m.resistance?.[0]);
+  $("rSummary").textContent=m.summary||"";$("rSummary").style.color="var(--ink)";
+  const ul=$("rDrivers");ul.textContent="";(m.drivers||[]).forEach(t=>ul.append(el("li",null,t)));
+  $("rOutlook").textContent=m.outlook||"";$("rRisk").textContent=m.risk||"—";
+  const lv=$("rLevels");lv.textContent="";
+  [...(m.resistance||[]).map((v,i)=>["Resistance "+(i+1),v]).reverse(),["Last close",m.klci?.level],...(m.support||[]).map((v,i)=>["Support "+(i+1),v])]
+    .forEach(([k,v])=>{const r=el("div","lvl");r.append(el("span",null,k),el("span",null,fmt(v)));lv.append(r)});
+  const tg=$("rSectors");tg.textContent="";(m.sectorsToWatch||[]).forEach(t=>tg.append(el("span","tag",t)));
+  const src=$("rSrc");src.textContent="";
+  const ss=[...(m.sources||[]),...(data.picks?.sources||[])].filter(x=>/^https:\/\//.test(x?.url||""));
+  if(ss.length){src.append(el("b",null,"Sources"));ss.slice(0,8).forEach(x=>{const a=el("a",null,x.title||x.url);a.href=x.url;a.target="_blank";a.rel="noopener";src.append(a)})}
+}
+function renderPicks(){
+  const g=$("stockGrid");g.textContent="";
+  const list=(data?.picks?.[tab]?.length?data.picks[tab]:DEFAULT_PICKS[tab]).slice(0,3);
+  list.forEach(p=>{
+    const code=String(p.code||"").toUpperCase().replace(/[^A-Z0-9&.\-]/g,"");const sym="MYX:"+code;
+    const c=el("div","card stk");
+    const top=el("div","stkTop");const t=el("div");t.append(el("h3",null,code),el("small",null,p.name||""));
+    if(typeof p.price==="number")t.append(el("small",null,"RM "+fmt(p.price,3)));
+    top.append(t);
+    const sg=String(p.signal||"").toUpperCase();
+    top.append(el("span","badge "+sg,sg||"WATCH"));c.append(top);
+    c.append(miniChart(sym,code));
+    if(typeof p.entry==="number"&&typeof p.target==="number"&&typeof p.stopLoss==="number"){
+      const L=el("div","ladder");const lo=Math.min(p.stopLoss,p.entry,p.target),hi=Math.max(p.stopLoss,p.entry,p.target),span=(hi-lo)||1;
+      const bar=el("div","bar");const pos=v=>(8+84*(v-lo)/span)+"%";
+      if(typeof p.price==="number"&&p.price>=lo&&p.price<=hi){const b=el("b",null,"Now");b.style.left=pos(p.price);bar.append(b)}
+      L.append(bar);
+      const l3=el("div","lv3");
+      [["Stop-loss",p.stopLoss,"bear"],["Entry",p.entry,""],["Target",p.target,"bull"]].forEach(([k,v,cl])=>{const d=el("div");d.append(el("small",null,k),el("b",cl,"RM "+fmt(v,3)));l3.append(d)});
+      L.append(l3);c.append(L);
+    }
+    const ta=el("details","ta");ta.append(el("summary",null,"TradingView technical rating (live)"));const tb=el("div","box");ta.append(tb);
+    ta.addEventListener("toggle",()=>{if(ta.open&&!tb.childElementCount)tvWidget(tb,"technical-analysis",{symbol:sym,interval:"1D",width:"100%",height:"100%",showIntervalTabs:true,displayMode:"single"},"Live rating loads on your own domain.",tvSym(sym)+"technicals/")});
+    c.append(ta);
+    c.append(el("p","why",p.reason||(data?"":"Default watchlist — generate today's AI signals to get fresh picks with entry, target and stop-loss.")));
+    const a=el("a","tv","Open "+code+" live chart on TradingView ↗");a.href=tvLink(sym);a.target="_blank";a.rel="noopener";c.append(a);
+    g.append(c);
+  });
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+  tab=b.dataset.k;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));renderPicks();
+}));
+
+/* ---------- AI generation ---------- */
+const CTX = S => `Current Malaysia time (MYT, UTC+8): ${S.clock}. Market phase right now: ${S.phase}.
+Target trading session to predict: ${S.forDate} (${S.nice}). First check with web search whether that date is a Bursa Malaysia trading holiday; if it is, move to the next real trading day and use that as "sessionDate".
+${S.intraday?"The market is trading today: use the LIVE intraday KLCI level and today's moves, and predict how today's session will CLOSE.":"Predict the whole of the target session, using the latest close and overnight/regional cues."}`;
+const MARKET_PROMPT = S => `You are the chief market analyst of "My Bursa Watch", a Malaysian stock market signals service.
+${CTX(S)}
+Use web search to get the LATEST FBM KLCI (Bursa Malaysia) level and change, foreign fund flows, ringgit, oil/CPO prices, US and regional market cues and the important Bursa news of the last 1-2 days. Base the prediction on these facts plus KLCI technicals (trend, moving averages, RSI, support/resistance).
+Reply with ONLY a JSON object, no prose, exactly this shape:
+{"sessionDate":"YYYY-MM-DD","asOf":"date/time (MYT) of the latest price data you used","klci":{"level":number,"change":number,"changePct":number},"signal":"BULLISH"|"BEARISH"|"NEUTRAL","score":number from -100 (strong bearish) to 100 (strong bullish),"confidence":number 0-100,"probabilityUp":number 0-100 (chance the KLCI closes the target session higher than the previous close),"predictedRange":{"low":number,"high":number},"predictedClose":number,"summary":"3-4 sentence plain-English summary","drivers":["5 short bullet points with concrete facts"],"support":[two numbers, nearest first],"resistance":[two numbers, nearest first],"outlook":"2-3 sentences on what to expect and what would change the view","risk":"1-2 sentences on the main risk","sectorsToWatch":["3-5 sectors"],"sources":[{"title":"","url":"https://..."}]}
+Keep the numbers consistent with each other (range around the current level, close inside the range, probabilityUp matching the signal). Be factual and calibrated: use NEUTRAL with low confidence when evidence is mixed. Never invent sources.`;
+const PICKS_PROMPT = S => `You are the stock analyst of "My Bursa Watch" (Bursa Malaysia / KLSE).
+${CTX(S)}
+Use web search for the latest Bursa Malaysia prices, news and technical setups. Pick the 3 best short-term trading setups in EACH group:
+- "shariah": Shariah-compliant stocks per the latest Securities Commission Malaysia list
+- "nonShariah": stocks NOT on the Shariah-compliant list
+- "penny": liquid stocks priced below RM1.00
+For each stock give "code" = the Bursa stock short name exactly as used on TradingView exchange MYX (e.g. MAYBANK, TENAGA, VELESTO), "name", latest "price" in RM, "signal" BUY|HOLD|SELL, "entry", "target", "stopLoss" (numbers in RM, sensible for the setup), "reason" (2 sentences with concrete technical/news facts).
+Reply with ONLY JSON: {"shariah":[3 items],"nonShariah":[3 items],"penny":[3 items],"sources":[{"title":"","url":"https://..."}]}. Never invent sources.`;
+
+let busy=false,failedAt=0,algoAt=0;
+/* MBW Signal Engine: reads signals.json written by mbw_algo.py on your server (every 30 min in market hours) */
+function algoFresh(a){
+  const S=session();if(!a||a.source!=="algo"||a.demo||!(a.forDate>=S.forDate)||Date.now()-a.generatedAt>4*86400000)return false;   // >= : engine also skips Bursa holidays
+  return S.intraday?Date.now()-a.generatedAt<90*60000:true;
+}
+async function loadAlgo(){
+  if(Date.now()-algoAt<5*60000)return;algoAt=Date.now();
+  try{const r=await fetch("signals.json",{cache:"no-store"});if(!r.ok)return;const a=await r.json();
+    if(algoFresh(a)&&(!data||data.source!=="algo"||a.generatedAt>data.generatedAt||!algoFresh(data))){data=a;LS.set("mbw_signals",a);renderMarket();renderPicks();tickerTape()}}catch(e){}
+}
+function needsRefresh(){
+  const S=session();
+  if(algoFresh(data))return false;                                      // live algo signal is current
+  if(!data||data.forDate!==S.forDate)return true;                       // new session → new prediction
+  if(S.intraday&&Date.now()-(data.generatedAt||0)>REFRESH_OPEN_MIN*60000)return true;   // live updates during market hours
+  if(!S.intraday&&data.intraday)return true;                            // after the close → fresh post-close view
+  return false;
+}
+async function generate(){
+  if(!sample||busy){if(!sample)$("genStatus").textContent="AI engine is not available in this view.";return}
+  busy=true;const btn=$("genBtn");btn.disabled=true;let s=0;const S=session();
+  const t=setInterval(()=>{s++;$("genStatus").textContent="AI is analysing live Bursa data for "+S.nice+"… "+s+"s"},1000);
+  try{
+    let ws=false;try{ws=!!(await sample.limits())?.webSearch}catch(e){}
+    const [market,picks]=await Promise.all([sample.json(MARKET_PROMPT(S),{webSearch:ws,cache:false}),sample.json(PICKS_PROMPT(S),{webSearch:ws,cache:false})]);
+    data={date:S.ymd,forDate:S.forDate,intraday:S.intraday,generatedAt:Date.now(),market,picks};
+    LS.set("mbw_signals",data);renderMarket();renderPicks();tickerTape();
+    $("genStatus").textContent="Updated "+session().clock+" MYT"+(ws?" · live web data":" · web search unavailable, AI used its own knowledge");
+    if(db){try{await db.doc("signals/latest").set(data)}catch(e){}}
+  }catch(e){
+    failedAt=Date.now();
+    $("genStatus").textContent=e?.code==="rate_limited"?"Too many requests — will retry automatically in a few minutes.":e?.code==="not_granted"?"AI access was not allowed.":"Could not generate the prediction right now. Retrying automatically soon.";
+  }finally{clearInterval(t);btn.disabled=false;busy=false}
+}
+$("genBtn").addEventListener("click",generate);
+/* live clock + automatic prediction scheduler */
+async function tick(){
+  mktPill();const S=session();
+  $("phase").textContent=S.phase;
+  if(!data?.market?.sessionDate)$("forDate").textContent=S.nice;
+  if(!profile||busy)return;
+  if(!applyAccess())return;
+  await loadAlgo();
+  if(algoFresh(data)){$("genStatus").textContent="Live signal · updated "+new Date(data.generatedAt).toLocaleString("en-GB",{timeZone:"Asia/Kuala_Lumpur",hour:"2-digit",minute:"2-digit",day:"numeric",month:"short"})+" MYT · "+(S.intraday?"auto-updates every 30 min":"next update at the next session");return}
+  if(needsRefresh()&&Date.now()-failedAt>10*60000)generate();
+  else if(data&&!busy){const mins=S.intraday?Math.max(0,Math.ceil((REFRESH_OPEN_MIN*60000-(Date.now()-data.generatedAt))/60000)):null;
+    $("genStatus").textContent="Last update "+new Date(data.generatedAt).toLocaleString("en-GB",{timeZone:"Asia/Kuala_Lumpur",hour:"2-digit",minute:"2-digit",day:"numeric",month:"short"})+" MYT · "+(mins!=null?"next auto-update in "+mins+" min":"next auto-update when the session changes");}
+}
+setInterval(tick,60000);
+
+/* ---------- trial / login ---------- */
+function trialLeft(){return profile?.trialStart?TRIAL_MS-(Date.now()-profile.trialStart):TRIAL_MS}
+function applyAccess(){
+  const left=trialLeft(),pill=$("trialPill");
+  if(owner){pill.textContent="Admin · full access";pill.classList.remove("hide");$("lock").classList.add("hide");return true}
+  if(left>0){const h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000);pill.textContent="Free trial · "+(h>=24?Math.floor(h/24)+"d "+(h%24)+"h":h+"h "+m+"m")+" left";pill.classList.remove("hide");$("lock").classList.add("hide");return true}
+  pill.textContent="Trial ended";pill.classList.remove("hide");$("lock").classList.remove("hide");return false;
+}
+async function saveProfile(){
+  LS.set("mbw_profile",profile);
+  const trials=LS.get("mbw_trials")||{};trials[profile.email]=profile.trialStart;LS.set("mbw_trials",trials);
+  if(db&&uid){try{await db.doc("data/users/"+uid+"/trial").set(profile)}catch(e){}}
+}
+function showDash(){
+  $("landing").classList.add("hide");$("dash").classList.remove("hide");$("logoutBtn").classList.remove("hide");
+  $("who").textContent="Hi, "+(profile?.name||"member");
+  mainChart();renderMarket();renderPicks();extraWidgets();
+  applyAccess();tick();
+}
+function logout(){const p=LS.get("mbw_profile");if(p){p.loggedIn=false;LS.set("mbw_profile",p)}profile=null;
+  $("dash").classList.add("hide");$("landing").classList.remove("hide");$("logoutBtn").classList.add("hide");$("trialPill").classList.add("hide");$("who").textContent="";$("lock").classList.add("hide")}
+$("logoutBtn").addEventListener("click",logout);$("lockOut").addEventListener("click",logout);
+setInterval(()=>{if(profile)applyAccess()},60000);
+
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("fName").value.trim(),email=$("fEmail").value.trim().toLowerCase(),phone=$("fPhone").value.trim();
+  if(name.length<2){$("loginErr").textContent="Please enter your name.";return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("loginErr").textContent="Please enter a valid email.";return}
+  $("loginErr").textContent="";
+  const trials=LS.get("mbw_trials")||{};
+  const start=Math.min(profile?.trialStart||Infinity,trials[email]||Infinity,Date.now());   // trial never resets on re-login
+  profile={name,email,phone,trialStart:start,loggedIn:true};
+  await saveProfile();showDash();
+});
+
+/* ---------- boot ---------- */
+data=LS.get("mbw_signals");
+const stored=LS.get("mbw_profile");
+if(stored?.loggedIn){profile=stored;showDash()}
+(async()=>{
+  try{user=await window.claude?.use?.("user")}catch(e){}
+  try{owner=(await user?.isOwner())??false}catch(e){}
+  try{uid=user?await user.id():null}catch(e){}
+  try{db=await window.claude?.use?.("db")}catch(e){}
+  try{sample=await window.claude?.use?.("sample")}catch(e){}
+  if(!sample)$("genBtn").classList.add("hide");
+  if(db&&uid){try{const s=await db.doc("data/users/"+uid+"/trial").get();if(s.exists){const p=s.data();
+      if(profile&&p.trialStart)profile={...profile,trialStart:Math.min(profile.trialStart,p.trialStart)};
+      else if(!profile&&p.loggedIn){profile={...p}}
+      if(profile){LS.set("mbw_profile",profile);showDash()}}}catch(e){}}
+  if(db){try{const s=await db.doc("signals/latest").get();if(s.exists){const d=s.data();if(!data||(d.generatedAt||0)>(data.generatedAt||0)){data=d;LS.set("mbw_signals",d);if(profile){renderMarket();renderPicks()}}}}catch(e){}}
+  tick();
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

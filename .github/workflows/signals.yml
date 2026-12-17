@@ -1,0 +1,29 @@
+# My Bursa Watch — runs the signal engine automatically and saves signals.json to the website.
+# Times are UTC (Malaysia = UTC+8). GitHub may start scheduled runs a few minutes late.
+name: MBW signals
+on:
+  schedule:
+    - cron: "45 0 * * 1-5"        # 08:45 MYT  pre-open prediction
+    - cron: "*/30 1-8 * * 1-5"    # every 30 min 09:00–16:30 MYT  live updates
+    - cron: "15 9 * * 1-5"        # 17:15 MYT  after the close: prediction for the next session
+    - cron: "0 12 * * 0"          # Sunday 20:00 MYT: Monday prediction
+  workflow_dispatch: {}           # "Run workflow" button for a manual update
+permissions:
+  contents: write
+concurrency: { group: mbw-signals, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: python mbw_algo.py
+      - name: Save signals.json
+        run: |
+          git config user.name "mbw-bot"
+          git config user.email "mbw-bot@users.noreply.github.com"
+          git add signals.json
+          git commit -m "signals $(date -u +%Y-%m-%dT%H:%MZ)" || echo "no change"
+          git push
