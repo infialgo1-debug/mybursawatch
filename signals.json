@@ -4,15 +4,15 @@
  "date": "2026-12-17",
  "forDate": "2026-12-17",
  "intraday": true,
- "phase": "Lunch break",
- "generatedAt": 1797485729644,
+ "phase": "Afternoon session",
+ "generatedAt": 1797490332900,
  "market": {
   "sessionDate": "2026-12-17",
   "asOf": "17 Dec 2026 (live, ~15 min delayed)",
   "klci": {
-   "level": 1512.67,
-   "change": -0.01,
-   "changePct": -0.0
+   "level": 1512.57,
+   "change": -0.11,
+   "changePct": -0.01
   },
   "signal": "BEARISH",
   "score": -81,
@@ -23,7 +23,7 @@
    "high": 1518.98
   },
   "predictedClose": 1506.7,
-  "summary": "The My Bursa Watch signal engine reads the FBM KLCI as bearish for the session on 2026-12-17. The technical scorecard is -81/100 and the machine-learning model gives a 47% chance of a higher close (model weight reduced because it has not beaten the baseline recently). Overall momentum is negative, with the index at 1,512.67 and typical daily movement of about 15.3 points.",
+  "summary": "The My Bursa Watch signal engine reads the FBM KLCI as bearish for the session on 2026-12-17. The technical scorecard is -81/100 and the machine-learning model gives a 47% chance of a higher close (model weight reduced because it has not beaten the baseline recently). Overall momentum is negative, with the index at 1,512.57 and typical daily movement of about 15.3 points.",
   "drivers": [
    "Price is below the 50-day EMA (1,586.89)",
    "Short-term trend is down (20-day EMA under 50-day)",
@@ -70,14 +70,14 @@
     "shariah": true,
     "price": 3.62,
     "signal": "BUY",
-    "score": 32,
-    "probabilityUp": 63,
+    "score": 30,
+    "probabilityUp": 62,
     "entry": 3.62,
     "target": 3.826,
     "stopLoss": 3.496,
-    "reason": "Price is above the 50-day EMA (3.60); short-term trend is up (20-day EMA over 50-day). Engine score +32/100, 63% chance of trading higher over 5 sessions (model hit rate 56.0% in walk-forward tests).",
+    "reason": "Price is above the 50-day EMA (3.60); short-term trend is up (20-day EMA over 50-day). Engine score +30/100, 62% chance of trading higher over 5 sessions (model hit rate 56.4% in walk-forward tests).",
     "model": {
-     "walkForwardAccuracy": 56.0,
+     "walkForwardAccuracy": 56.4,
      "baseline": 55.8
     }
    },
@@ -89,13 +89,13 @@
     "price": 17.4,
     "signal": "BUY",
     "score": 29,
-    "probabilityUp": 62,
+    "probabilityUp": 61,
     "entry": 17.4,
     "target": 18.05,
     "stopLoss": 17.01,
-    "reason": "Price is above the 50-day EMA (17.28); short-term trend is up (20-day EMA over 50-day). Engine score +29/100, 62% chance of trading higher over 5 sessions (model hit rate 60.0% in walk-forward tests).",
+    "reason": "Price is above the 50-day EMA (17.28); short-term trend is up (20-day EMA over 50-day). Engine score +29/100, 61% chance of trading higher over 5 sessions (model hit rate 57.6% in walk-forward tests).",
     "model": {
-     "walkForwardAccuracy": 60.0,
+     "walkForwardAccuracy": 57.6,
      "baseline": 54.0
     }
    },
@@ -109,11 +109,11 @@
     "score": 28,
     "probabilityUp": 61,
     "entry": 1.66,
-    "target": 1.787,
-    "stopLoss": 1.584,
-    "reason": "Price is above the 50-day EMA (1.62); short-term trend is down (20-day EMA under 50-day). Engine score +28/100, 61% chance of trading higher over 5 sessions (model hit rate 55.8% in walk-forward tests).",
+    "target": 1.789,
+    "stopLoss": 1.583,
+    "reason": "Price is above the 50-day EMA (1.62); short-term trend is down (20-day EMA under 50-day). Engine score +28/100, 61% chance of trading higher over 5 sessions (model hit rate 55.6% in walk-forward tests).",
     "model": {
-     "walkForwardAccuracy": 55.8,
+     "walkForwardAccuracy": 55.6,
      "baseline": 58.2
     }
    }
@@ -131,9 +131,9 @@
     "entry": 13.96,
     "target": 14.71,
     "stopLoss": 13.51,
-    "reason": "Price is above the 50-day EMA (13.33); short-term trend is up (20-day EMA over 50-day). Engine score +21/100, 58% chance of trading higher over 5 sessions (model hit rate 54.2% in walk-forward tests).",
+    "reason": "Price is above the 50-day EMA (13.33); short-term trend is up (20-day EMA over 50-day). Engine score +21/100, 58% chance of trading higher over 5 sessions (model hit rate 54.4% in walk-forward tests).",
     "model": {
-     "walkForwardAccuracy": 54.2,
+     "walkForwardAccuracy": 54.4,
      "baseline": 57.2
     }
    },
@@ -142,16 +142,16 @@
     "name": "Genting Bhd",
     "sector": "Leisure",
     "shariah": false,
-    "price": 1.33,
+    "price": 1.32,
     "signal": "SELL",
-    "score": -29,
+    "score": -31,
     "probabilityUp": 38,
-    "entry": 1.33,
-    "target": 1.191,
-    "stopLoss": 1.414,
-    "reason": "Price is below the 50-day EMA (1.46); short-term trend is down (20-day EMA under 50-day). Engine score -29/100, 38% chance of trading higher over 5 sessions (model hit rate 52.6% in walk-forward tests).",
+    "entry": 1.32,
+    "target": 1.181,
+    "stopLoss": 1.404,
+    "reason": "Price is below the 50-day EMA (1.46); short-term trend is down (20-day EMA under 50-day). Engine score -31/100, 38% chance of trading higher over 5 sessions (model hit rate 53.0% in walk-forward tests).",
     "model": {
-     "walkForwardAccuracy": 52.6,
+     "walkForwardAccuracy": 53.0,
      "baseline": 66.2
     }
    },
@@ -160,16 +160,16 @@
     "name": "Heineken Malaysia",
     "sector": "Consumer",
     "shariah": false,
-    "price": 13.56,
+    "price": 13.6,
     "signal": "SELL",
     "score": -32,
     "probabilityUp": 37,
-    "entry": 13.56,
-    "target": 12.55,
-    "stopLoss": 14.17,
-    "reason": "Price is below the 50-day EMA (13.72); short-term trend is up (20-day EMA over 50-day). Engine score -32/100, 37% chance of trading higher over 5 sessions (model hit rate 48.6% in walk-forward tests).",
+    "entry": 13.6,
+    "target": 12.59,
+    "stopLoss": 14.21,
+    "reason": "Price is below the 50-day EMA (13.72); short-term trend is up (20-day EMA over 50-day). Engine score -32/100, 37% chance of trading higher over 5 sessions (model hit rate 48.8% in walk-forward tests).",
     "model": {
-     "walkForwardAccuracy": 48.6,
+     "walkForwardAccuracy": 48.8,
      "baseline": 57.8
     }
    }
@@ -205,28 +205,28 @@
     "entry": 0.165,
     "target": 0.144,
     "stopLoss": 0.178,
-    "reason": "Price is below the 50-day EMA (0.17); short-term trend is down (20-day EMA under 50-day). Engine score -49/100, 30% chance of trading higher over 5 sessions (model hit rate 55.4% in walk-forward tests).",
+    "reason": "Price is below the 50-day EMA (0.17); short-term trend is down (20-day EMA under 50-day). Engine score -49/100, 30% chance of trading higher over 5 sessions (model hit rate 57.0% in walk-forward tests).",
     "model": {
-     "walkForwardAccuracy": 55.4,
+     "walkForwardAccuracy": 57.0,
      "baseline": 57.0
     }
    },
    {
-    "code": "NEXGRAM",
-    "name": "Nexgram Holdings",
+    "code": "MYEG",
+    "name": "MY E.G. Services",
     "sector": "Technology",
     "shariah": true,
-    "price": 0.025,
+    "price": 0.045,
     "signal": "SELL",
-    "score": -68,
-    "probabilityUp": 23,
-    "entry": 0.025,
-    "target": 0.005,
-    "stopLoss": 0.037,
-    "reason": "Price is below the 50-day EMA (0.04); short-term trend is down (20-day EMA under 50-day). Engine score -68/100, 23% chance of trading higher over 5 sessions (model hit rate 72.0% in walk-forward tests).",
+    "score": -54,
+    "probabilityUp": 28,
+    "entry": 0.045,
+    "target": 0.024,
+    "stopLoss": 0.058,
+    "reason": "Price is below the 50-day EMA (0.09); short-term trend is down (20-day EMA under 50-day). Engine score -54/100, 28% chance of trading higher over 5 sessions (model hit rate 48.0% in walk-forward tests).",
     "model": {
-     "walkForwardAccuracy": 72.0,
-     "baseline": 73.2
+     "walkForwardAccuracy": 48.0,
+     "baseline": 62.8
     }
    }
   ],
