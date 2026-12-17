@@ -290,6 +290,7 @@ def market_block(df, S):
         "risk": ("RSI is in an extreme zone, so a sharp reversal is possible." if a["rsi"] > 72 or a["rsi"] < 28 else
                  "Signals are weaker when the model and the scorecard disagree; watch foreign fund flows and overnight US markets."),
         "engine": "MBW Signal Engine v1 (technical scorecard + ML)",
+        "history": [[ix.strftime("%Y-%m-%d"), r2(x.Open), r2(x.High), r2(x.Low), r2(x.Close), int(x.Volume or 0)] for ix, x in d.iloc[-130:].iterrows()],
         "model": {"walkForwardAccuracy": acc.get("accuracy"), "baseline": acc.get("baseline"), "testedSessions": acc.get("tested"), "mlWeight": acc.get("mlWeight", 0)},
         "sources": [{"title": "Yahoo Finance — FBM KLCI (^KLSE) price history", "url": "https://finance.yahoo.com/quote/%5EKLSE/"}],
     }
@@ -304,13 +305,21 @@ def stock_block(code_y, code, name, sector, shariah, df):
     else:
         entry, stop, target = c, c - 1.5 * atr, c + 2.5 * atr
     acc = a["acc"] or {}
+    r, pv = d.iloc[-1], d.iloc[-2]
+    hist = [[ix.strftime("%Y-%m-%d"), r2(x.Open, 4), r2(x.High, 4), r2(x.Low, 4), r2(x.Close, 4), int(x.Volume or 0)]
+            for ix, x in d.iloc[-130:].iterrows()]
     reason = (f"{a['reasons'][0]}; {a['reasons'][1][0].lower() + a['reasons'][1][1:]}. Engine score {a['final']:+.0f}/100, "
               f"{100*a['probUp']:.0f}% chance of trading higher over 5 sessions"
               + (f" (model hit rate {acc['accuracy']}% in walk-forward tests)." if acc else "."))
     return {"code": code, "name": name, "sector": sector, "shariah": shariah, "price": r2(c, nd),
             "signal": sig, "score": int(round(a["final"])), "probabilityUp": int(round(100 * a["probUp"])),
             "entry": r2(entry, nd), "target": r2(target, nd), "stopLoss": r2(stop, nd), "reason": reason,
-            "model": {"walkForwardAccuracy": acc.get("accuracy"), "baseline": acc.get("baseline")}}
+            "model": {"walkForwardAccuracy": acc.get("accuracy"), "baseline": acc.get("baseline")},
+            "changePct": r2(100 * (c - a["prevClose"]) / a["prevClose"]),
+            "ind": {"rsi": r2(r.rsi, 1), "adx": r2(r.adx, 1), "macd": "Positive" if r.macd_hist > 0 else "Negative",
+                    "trend50": "Above" if c > r.ema50 else "Below", "trend200": "Above" if c > r.ema200 else "Below",
+                    "volRatio": r2(r.vol_ratio, 2)},
+            "history": hist}
 
 # ------------------------------------------------------------------ MAIN
 def run(demo=False, out_path=None):
@@ -340,7 +349,7 @@ def run(demo=False, out_path=None):
            "intraday": S["intraday"], "phase": S["phase"], "generatedAt": int(time.time() * 1000),
            "market": market, "picks": picks, "universe": len(stocks)}
     path = out_path or ("signals_demo.json" if demo else "signals.json")
-    with open(path, "w") as f: json.dump(out, f, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+    with open(path, "w") as f: json.dump(out, f, separators=(",", ":"), default=lambda o: o.item() if hasattr(o, "item") else str(o))
     print(f"{path}: KLCI {market['signal']} ({market['score']:+d}), P(up) {market['probabilityUp']}%, "
           f"model {market['model']['walkForwardAccuracy']}% vs baseline {market['model']['baseline']}%, "
           f"{len(stocks)} stocks in {time.time()-t0:.0f}s")
