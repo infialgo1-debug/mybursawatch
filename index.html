@@ -196,8 +196,8 @@ nav .sp{flex:1}
     <h2 style="font-size:22px">Key levels · KLCI</h2>
     <div id="rLevels"></div>
     <h3>Sectors to watch</h3><div class="tagRow" id="rSectors"></div>
-    <h3>TradingView technical rating · KLCI</h3>
-    <div id="klciTA" style="height:430px"></div>
+    <h3>Engine indicator check · KLCI</h3>
+    <div id="klciTA" class="ind" style="padding:0"></div>
   </aside>
 </div></section>
 
@@ -255,7 +255,8 @@ nav .sp{flex:1}
 .ta .box{height:420px}
 </style>
 <section class="news gated"><div class="wrap">
-  <h2>Latest Bursa news · TradingView</h2>
+  <h2>Global market news · TradingView</h2>
+  <p style="color:var(--mute);margin:-6px 0 16px">US, regional and commodity moves that set the tone for Bursa Malaysia.</p>
   <div class="card" id="newsBox"></div>
 </div></section>
 
@@ -352,8 +353,7 @@ function tickerTape(){
   t.append(track);
 }
 function extraWidgets(){
-  tvWidget($("klciTA"),"technical-analysis",{symbol:"INDEX:KLSE",interval:"1D",width:"100%",height:"100%",showIntervalTabs:true,displayMode:"single"},"TradingView's live buy/sell rating for the KLCI loads on your own domain.",tvSym("INDEX:KLSE")+"technicals/");
-  tvWidget($("newsBox"),"timeline",{feedMode:"symbol",symbol:"INDEX:KLSE",displayMode:"regular",width:"100%",height:"100%"},"Live TradingView news feed loads on your own domain.",tvSym("INDEX:KLSE")+"news/");
+  tvWidget($("newsBox"),"timeline",{feedMode:"all_symbols",displayMode:"regular",width:"100%",height:"100%"},"Live TradingView news feed loads on your own domain.","https://www.tradingview.com/news/");
   tickerTape();
 }
 
@@ -421,9 +421,15 @@ function renderMarket(){
   const lv=$("rLevels");lv.textContent="";
   [...(m.resistance||[]).map((v,i)=>["Resistance "+(i+1),v]).reverse(),["Last close",m.klci?.level],...(m.support||[]).map((v,i)=>["Support "+(i+1),v])]
     .forEach(([k,v])=>{const r=el("div","lvl");r.append(el("span",null,k),el("span",null,fmt(v)));lv.append(r)});
+  const kt=$("klciTA");kt.textContent="";const ki=m.ind;
+  if(ki){[["RSI (14)",ki.rsi,ki.rsi>55?"bull":ki.rsi<45?"bear":""],["ADX (14)",ki.adx,""],["MACD",ki.macd,ki.macd==="Positive"?"bull":"bear"],
+    ["vs 50-day EMA",ki.trend50,ki.trend50==="Above"?"bull":"bear"],["vs 200-day EMA",ki.trend200,ki.trend200==="Above"?"bull":"bear"],["Stochastic",ki.stoch,""],
+    ["Scorecard",(ki.rule>0?"+":"")+ki.rule,ki.rule>0?"bull":"bear"],["ML chance up",ki.ml+"%",""],["Final score",(m.score>0?"+":"")+m.score,m.score>0?"bull":"bear"]]
+    .forEach(([k,v,cl])=>{const x=el("div");x.append(el("small",null,k),el("b",cl,v==null?"—":String(v)));kt.append(x)});kt.previousElementSibling.classList.remove("hide")}
+  else kt.previousElementSibling.classList.add("hide");
   const tg=$("rSectors");tg.textContent="";(m.sectorsToWatch||[]).forEach(t=>tg.append(el("span","tag",t)));
   const src=$("rSrc");src.textContent="";
-  const ss=[...(m.sources||[]),...(data.picks?.sources||[])].filter(x=>/^https:\/\//.test(x?.url||""));
+  const ss=[...(m.sources||[]),...(data.picks?.sources||[])].filter((x,i,a)=>/^https:\/\//.test(x?.url||"")&&a.findIndex(y=>y?.url===x.url)===i);
   if(ss.length){src.append(el("b",null,"Sources"));ss.slice(0,8).forEach(x=>{const a=el("a",null,x.title||x.url);a.href=x.url;a.target="_blank";a.rel="noopener";src.append(a)})}
 }
 function renderPicks(){

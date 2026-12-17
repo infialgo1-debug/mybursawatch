@@ -290,6 +290,9 @@ def market_block(df, S):
         "risk": ("RSI is in an extreme zone, so a sharp reversal is possible." if a["rsi"] > 72 or a["rsi"] < 28 else
                  "Signals are weaker when the model and the scorecard disagree; watch foreign fund flows and overnight US markets."),
         "engine": "MBW Signal Engine v1 (technical scorecard + ML)",
+        "ind": {"rsi": r2(d.rsi.iloc[-1], 1), "adx": r2(d.adx.iloc[-1], 1), "macd": "Positive" if d.macd_hist.iloc[-1] > 0 else "Negative",
+                "trend50": "Above" if c > d.ema50.iloc[-1] else "Below", "trend200": "Above" if c > d.ema200.iloc[-1] else "Below",
+                "stoch": r2(d.stoch.iloc[-1], 1), "rule": int(round(a["rule"])), "ml": int(round(100 * a["ml"]))},
         "history": [[ix.strftime("%Y-%m-%d"), r2(x.Open), r2(x.High), r2(x.Low), r2(x.Close), int(x.Volume or 0)] for ix, x in d.iloc[-130:].iterrows()],
         "model": {"walkForwardAccuracy": acc.get("accuracy"), "baseline": acc.get("baseline"), "testedSessions": acc.get("tested"), "mlWeight": acc.get("mlWeight", 0)},
         "sources": [{"title": "Yahoo Finance — FBM KLCI (^KLSE) price history", "url": "https://finance.yahoo.com/quote/%5EKLSE/"}],
