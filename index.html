@@ -28,14 +28,24 @@ a{color:var(--blue2)}button,input{font:inherit}
 <style>
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:14px;min-height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 20px Outfit}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 20px Outfit,Inter,system-ui,sans-serif}
 .brand img{width:44px;height:44px;border-radius:10px;background:#fff;padding:2px}
 .brand b{color:var(--blue2)}
 nav .sp{flex:1}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600;background:var(--bg2);border:1px solid var(--line)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 25%,transparent)}
 #who{font-size:14px;color:var(--mute)}
-@media(max-width:640px){#who,.navlinks{display:none}}
+@media(max-width:640px){#who,.navlinks,nav .sp{display:none}
+  nav .wrap{flex-wrap:wrap;gap:8px 10px;min-height:0;padding-block:10px}
+  .brand{font-size:18px}.brand img{width:38px;height:38px}
+  #logoutBtn{order:2;margin-left:auto;min-height:38px!important}
+  nav .pill{order:3;font-size:12px;padding:5px 10px}
+  .hero h1{font-size:34px}.hero p.lead{font-size:16px}
+  .login{padding:22px}.login img{width:88px;height:88px}
+  .sig{padding:20px}.conf{gap:8px}.conf div{padding:10px 8px}.conf strong{font-size:15px}
+  .chartCard{min-height:420px}#mainChart{min-height:360px}
+  .rep{padding:20px}.rep h2{font-size:24px}
+  .signalBand{padding-top:20px}}
 </style>
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="logo.png" alt="My Bursa Watch logo"><span>My<b>BURSA</b>Watch</span></a>
@@ -59,7 +69,7 @@ nav .sp{flex:1}
 <!-- ===== LANDING / LOGIN ===== -->
 <style>
 #landing{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 10%,color-mix(in srgb,var(--blue) 35%,transparent),transparent 70%),radial-gradient(700px 420px at 0% 100%,color-mix(in srgb,var(--red) 22%,transparent),transparent 70%)}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding:64px 0 72px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-block:64px 72px}
 .hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:800}
 .hero h1 span{color:var(--blue2)}
 .hero p.lead{font-size:18px;color:var(--mute);max-width:56ch;margin:18px 0 26px}
@@ -74,11 +84,12 @@ nav .sp{flex:1}
 .login p.s{text-align:center;color:var(--mute);margin:6px 0 20px;font-size:15px}
 .fld{display:block;margin-bottom:14px}
 .fld span{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--mute)}
+.phone{display:flex;gap:8px}.phone select{flex:none;width:118px;min-height:48px;padding:0 8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
 .fld input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
 .login .btn{width:100%;margin-top:6px}
 .fine{font-size:13px;color:var(--mute);text-align:center;margin-top:14px}
 #loginErr{color:var(--red);font-size:14px;min-height:20px}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding:40px 0}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-block:36px 48px;gap:32px}}
 @media(max-width:520px){.feats{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="landing">
@@ -97,13 +108,14 @@ nav .sp{flex:1}
     <form id="loginForm" class="card login" novalidate>
       <img src="logo.png" alt="My Bursa Watch">
       <h2>Member login</h2>
-      <p class="s">New member? Log in to start your <b>2-day free trial</b>.</p>
+      <p class="s">New member? Log in to start your <b>2-day free trial</b>.<br><span style="font-size:13px">One free trial per phone number and email.</span></p>
       <label class="fld"><span>Full name</span><input id="fName" autocomplete="name" required></label>
       <label class="fld"><span>Email</span><input id="fEmail" type="email" autocomplete="email" required></label>
-      <label class="fld"><span>Phone / WhatsApp</span><input id="fPhone" type="tel" autocomplete="tel" placeholder="+60 12-345 6789"></label>
+      <div class="fld"><span><label for="fPhone">Phone / WhatsApp</label></span>
+        <div class="phone"><select id="fCc" aria-label="Country code" autocomplete="tel-country-code"></select><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="12-345 6789" required></div></div>
       <div id="loginErr"></div>
       <button class="btn" type="submit">Log in &amp; open signals</button>
-      <div class="fine">Free trial: 48 hours of full access per new member.</div>
+      <div class="fine">Free trial: 48 hours of full access, once per phone number and email address.</div>
     </form>
   </div>
 </section>
@@ -116,15 +128,15 @@ nav .sp{flex:1}
 .topGrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:20px}
 .sig{padding:26px;position:relative;overflow:hidden}
 .sig .lbl{font-size:13px;font-weight:600;color:var(--mute)}
-#sigWord{font:800 clamp(44px,6vw,64px)/1 Outfit;margin:10px 0 6px;letter-spacing:-.01em}
+#sigWord{font:800 clamp(44px,6vw,64px)/1 Outfit,Inter,system-ui,sans-serif;margin:10px 0 6px;letter-spacing:-.01em}
 .bull{color:var(--green)}.bear{color:var(--red)}.neu{color:var(--amber)}
-#klciLine{font:700 22px Outfit}#klciChg{font-weight:600}
+#klciLine{font:700 22px Outfit,Inter,system-ui,sans-serif}#klciChg{font-weight:600}
 .meter{margin:22px 0 8px;height:12px;border-radius:99px;background:linear-gradient(90deg,var(--red),#ffb84d 50%,var(--green));position:relative}
 .meter b{position:absolute;top:-6px;width:4px;height:24px;border-radius:3px;background:var(--ink);transform:translateX(-50%);transition:left .8s}
 .meterL{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
 .conf{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
 .conf div{flex:1 1 90px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
-.conf small{display:block;font-size:12px;color:var(--mute)}.conf strong{font:700 20px Outfit}
+.conf small{display:block;font-size:12px;color:var(--mute)}.conf strong{font:700 20px Outfit,Inter,system-ui,sans-serif}
 #genBtn{margin-top:20px;width:100%}
 #genStatus{font-size:13px;color:var(--mute);margin-top:10px;min-height:20px}
 .chartCard{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:460px}
@@ -206,6 +218,7 @@ nav .sp{flex:1}
 .picks h2{font-size:clamp(28px,4vw,40px)}
 .picks .sub{color:var(--mute);margin:8px 0 22px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+@media(max-width:640px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.tabs button{flex:none}}
 .tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-weight:600;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .tabs button.sh[aria-selected=true]{background:#0b8a4c;border-color:#0b8a4c}
@@ -230,7 +243,7 @@ nav .sp{flex:1}
 .lv3 div{text-align:center}.lv3 small{display:block;color:var(--mute)}
 .why{padding:0 18px 16px;font-size:14px;color:var(--mute);flex:1}
 .stk a.tv{display:block;padding:12px 18px;border-top:1px solid var(--line);font-size:14px;font-weight:600;text-decoration:none}
-.mfb{display:grid;place-items:center;height:100%;font:700 30px Outfit;color:var(--blue2)}
+.mfb{display:grid;place-items:center;height:100%;font:700 30px Outfit,Inter,system-ui,sans-serif;color:var(--blue2)}
 .mfb small{display:block;font:500 13px Inter;color:var(--mute);text-align:center}
 @media(max-width:980px){.stockGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.stockGrid{grid-template-columns:minmax(0,1fr)}}
@@ -268,8 +281,8 @@ nav .sp{flex:1}
 </style>
 <div id="lock" class="hide"><div class="card">
   <img src="logo.png" alt="">
-  <h2>Your 2-day free trial has ended</h2>
-  <p>Thank you for trying My Bursa Watch. Subscribe to keep getting daily AI signals, the analysis report and the top stock picks.</p>
+  <h2 id="lockTitle">Your 2-day free trial has ended</h2>
+  <p id="lockMsg">Thank you for trying My Bursa Watch. Subscribe to keep getting daily AI signals, the analysis report and the top stock picks.</p>
   <p id="contactLine" style="font-weight:600;color:var(--ink)"></p>
   <button id="lockOut" class="btn ghost" style="margin-top:8px">Log out</button>
 </div></div>
@@ -301,6 +314,9 @@ const DEFAULT_PICKS = {
 /* ============================ */
 
 const $ = id => document.getElementById(id);
+const COUNTRIES=[["MY","Malaysia","60"],["SG","Singapore","65"],["ID","Indonesia","62"],["BN","Brunei","673"],["TH","Thailand","66"],["PH","Philippines","63"],["VN","Vietnam","84"],["IN","India","91"],["PK","Pakistan","92"],["BD","Bangladesh","880"],["LK","Sri Lanka","94"],["AE","UAE","971"],["SA","Saudi Arabia","966"],["QA","Qatar","974"],["CN","China","86"],["HK","Hong Kong","852"],["AU","Australia","61"],["GB","United Kingdom","44"],["US","United States / Canada","1"]];
+{const cc=document.getElementById("fCc");COUNTRIES.forEach(([c,n,d])=>{const o=document.createElement("option");o.value=d;o.textContent=c+" +"+d;o.title=n;cc.append(o)})}
+const normPhone=(cc,num)=>{let d=String(num||"").replace(/\D/g,"");if(d.startsWith(cc)&&d.length>cc.length+6)d=d.slice(cc.length);d=d.replace(/^0+/,"");return d.length>=6&&d.length<=13?"+"+cc+d:null};
 const LS = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const EMBED_OK = !/claude|anthropic/i.test(location.hostname);
 const tvLink = s => "https://in.tradingview.com/chart/?symbol=" + encodeURIComponent(s);
@@ -327,7 +343,9 @@ function session(now=new Date()){
   const clock=now.toLocaleString("en-GB",{timeZone:"Asia/Kuala_Lumpur",weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
   return {ymd,phase,open,intraday:wk&&m>=540&&m<1020,forDate,nice,clock,live:open||(wk&&m>=750&&m<870)};
 }
-function mktPill(){const S=session();$("mktState").textContent="KLSE · "+S.phase+" · "+S.clock.split(", ").pop()+" MYT"}
+function mktPill(){const S=session(),t=S.clock.split(", ").pop()+" MYT";
+  const short=S.phase.startsWith("Market open")?"Open":S.phase.startsWith("Lunch")?"Lunch break":S.phase.startsWith("Pre")?"Pre-open":"Closed";
+  $("mktState").textContent=matchMedia("(max-width:640px)").matches?"KLSE "+short+" · "+t:"KLSE · "+S.phase+" · "+t}
 mktPill();
 
 /* ---------- TradingView free widgets (official embed scripts) ---------- */
@@ -547,15 +565,24 @@ function applyAccess(){
   const left=trialLeft(),pill=$("trialPill");
   if(owner){pill.textContent="Admin · full access";pill.classList.remove("hide");$("lock").classList.add("hide");return true}
   if(left>0){const h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000);pill.textContent="Free trial · "+(h>=24?Math.floor(h/24)+"d "+(h%24)+"h":h+"h "+m+"m")+" left";pill.classList.remove("hide");$("lock").classList.add("hide");return true}
-  pill.textContent="Trial ended";pill.classList.remove("hide");$("lock").classList.remove("hide");return false;
+  pill.textContent="Trial ended";pill.classList.remove("hide");
+  const r=profile?.reused;
+  $("lockTitle").textContent=r?"Free trial already used":"Your 2-day free trial has ended";
+  $("lockMsg").textContent=r==="phone"?"This phone number has already been used for a free trial. Each phone number and email address gets one 2-day trial. Subscribe to continue getting daily signals."
+    :r==="email"?"This email address has already been used for a free trial. Each phone number and email address gets one 2-day trial. Subscribe to continue getting daily signals."
+    :r?"A free trial has already been used with these details. Each phone number and email address gets one 2-day trial. Subscribe to continue getting daily signals."
+    :"Thank you for trying My Bursa Watch. Subscribe to keep getting daily AI signals, the analysis report and the top stock picks.";
+  $("lock").classList.remove("hide");return false;
 }
 async function saveProfile(){
   LS.set("mbw_profile",profile);
-  const trials=LS.get("mbw_trials")||{};trials[profile.email]=profile.trialStart;LS.set("mbw_trials",trials);
+  const trials=LS.get("mbw_trials")||{};
+  for(const k of ["e:"+profile.email,"p:"+profile.phone])if(!trials[k]||trials[k]>profile.trialStart)trials[k]=profile.trialStart;
+  LS.set("mbw_trials",trials);
   if(db&&uid){try{await db.doc("data/users/"+uid+"/trial").set(profile)}catch(e){}}
 }
 function showDash(){
-  $("landing").classList.add("hide");$("dash").classList.remove("hide");$("logoutBtn").classList.remove("hide");
+  $("landing").classList.add("hide");$("dash").classList.remove("hide");window.scrollTo(0,0);$("logoutBtn").classList.remove("hide");
   $("who").textContent="Hi, "+(profile?.name||"member");
   mainChart();renderMarket();renderPicks();extraWidgets();
   applyAccess();tick();
@@ -567,22 +594,29 @@ setInterval(()=>{if(profile)applyAccess()},60000);
 
 $("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const name=$("fName").value.trim(),email=$("fEmail").value.trim().toLowerCase(),phone=$("fPhone").value.trim();
+  const name=$("fName").value.trim(),email=$("fEmail").value.trim().toLowerCase(),phone=normPhone($("fCc").value,$("fPhone").value);
   if(name.length<2){$("loginErr").textContent="Please enter your name.";return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("loginErr").textContent="Please enter a valid email.";return}
+  if(!phone){$("loginErr").textContent="Please enter a valid phone number.";return}
   $("loginErr").textContent="";
   const trials=LS.get("mbw_trials")||{};
-  let server=null;const sb=e.submitter||document.querySelector("#loginForm button");
+  let server=null,serverReused=null;const sb=e.submitter||document.querySelector("#loginForm button");
   if(/^https:\/\/script\.google(usercontent)?\.com\//.test(SHEET_API)){
     sb.disabled=true;sb.textContent="Signing you in…";
     try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);
       const r=await fetch(SHEET_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},signal:ac.signal,
-        body:JSON.stringify({action:"register",name,email,phone,device:/Mobi/i.test(navigator.userAgent)?"Mobile":"Desktop"})});
-      clearTimeout(to);const j=await r.json();if(j?.ok&&typeof j.trialStart==="number")server=j.trialStart;}catch(err){}
+        body:JSON.stringify({action:"register",name,email,phone,device:/Mobi/i.test(navigator.userAgent)?"Mobile":"Desktop",deviceTrial:LS.get("mbw_device_trial")||null})});
+      clearTimeout(to);const j=await r.json();if(j?.ok&&typeof j.trialStart==="number"){server=j.trialStart;serverReused=j.reused||null}}catch(err){}
     sb.disabled=false;sb.textContent="Log in & open signals";
   }
-  const start=Math.min(profile?.trialStart||Infinity,trials[email]||Infinity,server||Infinity,Date.now());   // trial never resets: browser + Google Sheet
-  profile={name,email,phone,trialStart:start,loggedIn:true};
+  // one free trial per email, per phone number and per device: the earliest start of any of them wins
+  const dev=LS.get("mbw_device_trial");
+  const local=Math.min(trials[email]||Infinity,trials["e:"+email]||Infinity,trials["p:"+phone]||Infinity,dev||Infinity);
+  const start=Math.min(local,server||Infinity,Date.now());
+  const sameEmail=!!(trials["e:"+email]||trials[email]);
+  const reused=serverReused||(sameEmail?null:trials["p:"+phone]?"phone":dev?"device":null);
+  profile={name,email,phone,trialStart:start,loggedIn:true,reused:Date.now()-start>=TRIAL_MS?reused:null};
+  if(!dev)LS.set("mbw_device_trial",start);
   await saveProfile();showDash();
 });
 

@@ -107,7 +107,7 @@ td a{color:var(--blue2);font-weight:600;text-decoration:none}
 <div class="wrap">
   <div class="tools">
     <input id="q" type="search" placeholder="Search name, email or phone" aria-label="Search clients">
-    <select id="f" aria-label="Filter by status"><option value="all">All clients</option><option value="active">Trial active</option><option value="ended">Trial ended</option><option value="today">Registered today</option></select>
+    <select id="f" aria-label="Filter by status"><option value="all">All clients</option><option value="active">Trial active</option><option value="ended">Trial ended</option><option value="today">Registered today</option><option value="reused">Reused phone / email</option></select>
     <button class="btn ghost" id="refresh" type="button">Refresh</button>
     <button class="btn ghost" id="copyCsv" type="button">Copy CSV</button>
     <button class="btn" id="dlCsv" type="button">Download CSV</button>
@@ -166,6 +166,7 @@ function render(){
     if(f==="active"&&status(c)!=="active")return false;
     if(f==="ended"&&status(c)!=="ended")return false;
     if(f==="today"&&!(c.registered&&dayKey(c.registered)===today))return false;
+    if(f==="reused"&&!/used before/i.test(c.note||""))return false;
     return !q||[c.name,c.email,c.phone].join(" ").toLowerCase().includes(q);
   }).sort((a,b)=>(b.registered||0)-(a.registered||0));
   const tb=$("rows");tb.textContent="";
@@ -178,7 +179,9 @@ function render(){
     const ph=el("td");const digits=(c.phone||"").replace(/\D/g,"");
     if(digits.length>=8){const wa=el("a",null,c.phone);wa.href="https://wa.me/"+digits;wa.target="_blank";wa.rel="noopener";ph.append(wa)}else ph.textContent=c.phone||"—";cells.push(ph);
     cells.push(el("td",null,fdt(c.registered)),el("td",null,fdt(c.trialEnd||(c.trialStart&&c.trialStart+TRIAL_MS))));
-    const s=el("td");s.append(el("span","st"+(st==="ended"?" end":""),st==="active"?"Trial active":"Trial ended"));cells.push(s);
+    const s=el("td");s.append(el("span","st"+(st==="ended"?" end":""),st==="active"?"Trial active":"Trial ended"));
+    if(/used before/i.test(c.note||"")){const n=el("div",null,(c.note.match(/\(([^)]+)\)/)||[,c.note])[1]);n.style.cssText="font-size:12px;color:var(--red);font-weight:600;margin-top:4px";s.append(n)}
+    cells.push(s);
     cells.push(el("td",null,fdt(c.lastLogin)),el("td",null,String(c.logins||0)),el("td",null,c.device||"—"));
     cells.forEach((td,i)=>{td.dataset.l=heads[i];tr.append(td)});tb.append(tr);
   });

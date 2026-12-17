@@ -54,6 +54,7 @@ see how reliable it has been. Selling investment signals in Malaysia may require
 6. Paste it into `const SHEET_API = "";` in **both** `index.html` and `admin.html` (between the quotes) and upload them.
    (Or send the URL to Claude and it will do this for you.)
 
-Now every login is saved to the **Clients** tab, the trial is tracked by email on the server (clearing the browser
-can't reset it), and `admin.html` on your site shows all clients — unlock it with your ADMIN_KEY.
+Now every login is saved to the **Clients** tab. One free trial per email AND per phone number (with country code):
+an old phone with a new email, an old email with a new phone, or the same browser with new details gets no new trial,
+and the row is marked "used before" (clearing the browser can't reset it), and `admin.html` on your site shows all clients — unlock it with your ADMIN_KEY.
 If you later change the script, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
